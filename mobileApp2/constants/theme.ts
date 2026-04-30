@@ -5,25 +5,41 @@
 
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const tintColorLight = '#0B7A75';
+const tintColorDark = '#56C7BE';
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
+    text: '#1C1B19',
+    background: '#F6F1EA',
     tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
+    icon: '#5C6166',
+    tabIconDefault: '#5C6166',
     tabIconSelected: tintColorLight,
+    surface: '#FFFFFF',
+    surfaceAlt: '#EFE5DA',
+    border: '#E4D8CC',
+    muted: '#6F6A64',
+    success: '#1D9A6C',
+    danger: '#D04B47',
+    warning: '#C07A1B',
+    highlight: '#E6F4F2',
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
+    text: '#ECE9E5',
+    background: '#121110',
     tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
+    icon: '#9FA3A7',
+    tabIconDefault: '#9FA3A7',
     tabIconSelected: tintColorDark,
+    surface: '#1A1917',
+    surfaceAlt: '#23201C',
+    border: '#2B2824',
+    muted: '#A9A39B',
+    success: '#2EB67D',
+    danger: '#E16B66',
+    warning: '#D8A354',
+    highlight: '#1C2C2B',
   },
 };
 
@@ -43,11 +59,5 @@ export const Fonts = Platform.select({
     serif: 'serif',
     rounded: 'normal',
     mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
   },
 });
