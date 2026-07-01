@@ -15,6 +15,8 @@ if (!Number.isInteger(serverPort) || serverPort < 1 || serverPort > 65535) {
 
 const SERVER_HOST = process.env.SERVER_HOST ?? "0.0.0.0";
 const MQTT_BROKER_URL = process.env.MQTT_BROKER_URL ?? "mqtt://broker.hivemq.com";
+const MQTT_USERNAME = process.env.MQTT_USERNAME;
+const MQTT_PASSWORD = process.env.MQTT_PASSWORD;
 const MQTT_TOPIC = process.env.MQTT_TOPIC ?? "epic_lab/seats/+";
 const SERVER_PUBLIC_URL = (process.env.SERVER_PUBLIC_URL ?? `http://localhost:${serverPort}`).replace(
   /\/+$/,
@@ -25,7 +27,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const client = mqtt.connect(MQTT_BROKER_URL);
+const client = mqtt.connect(MQTT_BROKER_URL, {
+  username: MQTT_USERNAME,
+  password: MQTT_PASSWORD,
+});
 
 let seats = { seat1: 0, seat2: 0, seat3: 0 };
 const seatIdPattern = /^seat\d+$/;
